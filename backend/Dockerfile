@@ -4,9 +4,10 @@ WORKDIR /app
 
 COPY . .
 
-RUN apt-get update && apt-get install -y maven
-
-RUN mvn clean package -DskipTests
+RUN apt-get update \
+    && apt-get install -y maven \
+    && mvn clean package -DskipTests \
+    && rm -rf /var/lib/apt/lists/*
 
 
 FROM eclipse-temurin:17-jre
