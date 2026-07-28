@@ -7,7 +7,7 @@
     "node": "22.x"
   },
   "scripts": {
-    "build": "chmod +x node_modules/.bin/vite && vite build",
+    "build": "node node_modules/vite/bin/vite.js build",
     "dev": "vite --host 0.0.0.0 --port 5173"
   },
   "dependencies": {
