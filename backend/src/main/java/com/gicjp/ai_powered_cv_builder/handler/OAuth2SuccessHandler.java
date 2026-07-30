@@ -22,7 +22,7 @@ public class OAuth2SuccessHandler
 
     private final JwtService jwtService;
     private final UserRepository userRepository;
-        @Value("${frontend.base-url:http://localhost:3000}")
+        @Value("${FRONTEND_URL:http://localhost:3000}")
         private String frontendBaseUrl;
 
     @Override
