@@ -24,9 +24,7 @@ public class CorsConfig {
 
         configuration.setAllowedOrigins(
                 List.of(
-                        "http://localhost:3000",
-                        "http://localhost:5173",
-                        "http://127.0.0.1:5173",
+                        "https://aipoweredcvbuilder-fq6qu9b03-acme-086e.vercel.app",
                         normalizedFrontendBaseUrl
                 )
         );
