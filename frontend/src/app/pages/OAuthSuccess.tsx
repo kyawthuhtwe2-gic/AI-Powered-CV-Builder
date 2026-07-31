@@ -10,12 +10,8 @@ export default function OAuthSuccess() {
 
     if (token) {
       localStorage.setItem("token", token);
-      navigate("/dashboard", { replace: true });
-      return;
+      navigate("/dashboard");
     }
-
-    console.error("OAuth callback did not include a JWT token");
-    navigate("/", { replace: true });
   }, [navigate]);
 
   return (

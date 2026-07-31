@@ -1,7 +1,6 @@
 server:
   port: ${PORT:8080}
   address: 0.0.0.0
-  forward-headers-strategy: native
 
 spring:
   application:
@@ -30,17 +29,10 @@ spring:
             scope:
               - email
               - profile
-            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-        provider:
-          google:
-            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
-            token-uri: https://oauth2.googleapis.com/token
-            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
-            user-name-attribute: sub
 
 jwt:
   secret: ${JWT_SECRET}
 
 # Frontend base URL used after successful OAuth login (update for your environment)
 frontend:
-  base-url: ${FRONTEND_URL:http://localhost:3000}
+  base-url: ${FRONTEND_URL}

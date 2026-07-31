@@ -1,4 +1,4 @@
-export const API_BASE = ((import.meta as any).env?.VITE_API_BASE_URL || '').replace(/\/$/, '');
+export const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || '';
 
 type Json = Record<string, any>;
 
