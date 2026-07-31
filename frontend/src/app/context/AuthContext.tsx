@@ -23,7 +23,7 @@ interface AuthContextType {
   isLoading: boolean;
 }
 
-const BASE_API = import.meta.env.VITE_API_BASE_URL;
+const BASE_API = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 const AuthContext = createContext<AuthContextType | undefined>(
   undefined,
@@ -79,6 +79,14 @@ export function AuthProvider({
     provider: "google" | "github",
   ) => {
     setIsLoading(true);
+
+    if (!BASE_API) {
+      console.error(
+        "VITE_API_BASE_URL is required for OAuth login. Set it to your backend URL.",
+      );
+      setIsLoading(false);
+      return;
+    }
 
     const url = `${BASE_API}/oauth2/authorization/${provider}`;
 
