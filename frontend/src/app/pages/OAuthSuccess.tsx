@@ -10,7 +10,10 @@ export default function OAuthSuccess() {
 
     if (token) {
       localStorage.setItem("token", token);
-      navigate("/dashboard");
+      // Full reload so AuthProvider re-reads the token and loads the user
+      window.location.replace("/dashboard");
+    } else {
+      navigate("/", { replace: true });
     }
   }, [navigate]);
 
