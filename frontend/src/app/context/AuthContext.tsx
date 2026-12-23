@@ -7,7 +7,7 @@ import {
 } from "react";
 
 import { useNavigate } from "react-router";
-import { getMe } from "../utils/api";
+import { getMe, API_BASE } from "../utils/api";
 
 interface User {
   id: string;
@@ -23,7 +23,7 @@ interface AuthContextType {
   isLoading: boolean;
 }
 
-const BASE_API = import.meta.env.VITE_API_BASE_URL;
+const BASE_API = API_BASE.replace(/\/+$/, "");
 
 const AuthContext = createContext<AuthContextType | undefined>(
   undefined,
