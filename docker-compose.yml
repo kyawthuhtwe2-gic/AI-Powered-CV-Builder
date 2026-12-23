@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
 
   db:
@@ -13,6 +11,11 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   backend:
     build: ./backend
@@ -21,12 +24,17 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    # Secrets (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, JWT_SECRET) come from backend/.env.
+    env_file:
+      - ./backend/.env
+    # `environment` wins over env_file, so the local DB replaces the cloud one.
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/ai_powered_cv_builder_db
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: root
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      DATABASE_URL: jdbc:mysql://db:3306/ai_powered_cv_builder_db
+      DATABASE_USERNAME: root
+      DATABASE_PASSWORD: root
+      FRONTEND_URL: http://localhost:3000
       SERVER_ADDRESS: 0.0.0.0
 
   frontend:
@@ -35,6 +43,9 @@ services:
     restart: always
     ports:
       - "3000:5173"
+    environment:
+      # Browser calls the backend, so use the host-side address.
+      VITE_API_BASE_URL: http://localhost:8080
     depends_on:
       - backend
 
